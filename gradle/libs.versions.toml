@@ -1,6 +1,6 @@
 [versions]
 constraintlayout = "2.2.2"
-gradle = "9.4.1"
+gradle = "9.5.3"
 gradleToolchainsFoojayResolverConvention = "1.0.0"
 gson = "2.15.0"
 hamcrestLibrary = "3.0"
