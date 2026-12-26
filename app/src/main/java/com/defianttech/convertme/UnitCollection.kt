@@ -3,7 +3,7 @@ package com.defianttech.convertme
 import android.content.Context
 import android.util.Log
 import com.defianttech.convertme.CustomUnits.CustomUnit
-import com.google.gson.Gson
+import kotlinx.serialization.json.Json
 import java.io.BufferedReader
 import java.io.IOException
 import java.io.InputStream
@@ -27,6 +27,10 @@ class UnitCollection internal constructor(val names: List<String>, val items: Mu
         private const val TAG = "UnitCollection"
         private const val CUSTOM_COLLECTION_PREF_NAME = "custom_collection"
         private val sRegex = "\\s*,\\s*".toRegex()
+        private val json = Json {
+            ignoreUnknownKeys = true
+            encodeDefaults = true // so that "version" is always written
+        }
 
         const val DEFAULT_CATEGORY = 5 //default to "distance"
         const val DEFAULT_FROM_INDEX = 10 //default to "inch"
@@ -123,19 +127,18 @@ class UnitCollection internal constructor(val names: List<String>, val items: Mu
 
         fun getCustomUnits(context: Context): CustomUnits {
             val prefs = ConvertActivity.getPrefs(context)
-            val customSerialized = prefs.getString(CUSTOM_COLLECTION_PREF_NAME, "{}")
-            var customUnits: CustomUnits? = null
-            try {
-                customUnits = Gson().fromJson(customSerialized, CustomUnits::class.java)
+            val customSerialized = prefs.getString(CUSTOM_COLLECTION_PREF_NAME, null) ?: "{}"
+            return try {
+                json.decodeFromString<CustomUnits>(customSerialized)
             } catch (e: Exception) {
                 e.printStackTrace()
+                CustomUnits()
             }
-            return customUnits ?: CustomUnits()
         }
 
-        private fun saveCustomUnits(context: Context, customUnits: CustomUnits?) {
+        private fun saveCustomUnits(context: Context, customUnits: CustomUnits) {
             ConvertActivity.getPrefs(context).edit {
-                putString(CUSTOM_COLLECTION_PREF_NAME, Gson().toJson(customUnits))
+                putString(CUSTOM_COLLECTION_PREF_NAME, json.encodeToString(customUnits))
             }
         }
 

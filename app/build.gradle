@@ -1,6 +1,7 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 apply plugin: 'com.android.application'
+apply plugin: 'org.jetbrains.kotlin.plugin.serialization'
 
 kotlin {
     compilerOptions {
@@ -32,12 +33,11 @@ android {
 
     buildTypes {
         debug {
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
         }
         release {
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+            optimization {
+                enable = true
+            }
         }
     }
     lint {
@@ -52,7 +52,7 @@ dependencies {
     implementation libs.material
     implementation libs.androidx.constraintlayout
     implementation libs.kotlin.stdlib.jdk8
-    implementation libs.gson
+    implementation libs.kotlinx.serialization.json
 
     androidTestImplementation libs.junit
     androidTestImplementation libs.androidx.rules
