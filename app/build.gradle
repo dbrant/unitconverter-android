@@ -21,7 +21,7 @@ android {
         applicationId "com.defianttech.convertme"
         minSdk = 23
         targetSdk = 37
-        versionCode = 58
+        versionCode = 59
         versionName = "${(new Date()).format('yyyy-MM-dd')}"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
